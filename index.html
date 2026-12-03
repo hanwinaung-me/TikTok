@@ -3,274 +3,479 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAN Video Editor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HAN VIDEO EDITOR</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131b;color:#fff;font-family:Arial,sans-serif;padding:16px}
-.wrap{max-width:700px;margin:auto}
-h2{text-align:center;color:#65e6c0}
-.panel{background:#1b2230;padding:16px;border-radius:14px;margin:14px 0}
-label{display:block;margin:12px 0 6px}
-input,select,button{width:100%;padding:13px;border-radius:9px;border:0;font-size:15px}
-input,select{background:#303a4d;color:white}
-button{background:#00bd91;color:#071b16;font-weight:bold;margin-top:12px}
+body{
+ margin:0;background:#0b0e15;color:#f4f6fa;
+ font-family:Arial,sans-serif;padding:16px;
+}
+.app{max-width:720px;margin:auto}
+header{text-align:center;padding:18px 5px}
+header h1{font-size:25px;letter-spacing:2px;color:#55e5c0;margin:0}
+header p{color:#9aa7b8;font-size:13px}
+.panel{
+ background:#171e2b;border:1px solid #273144;
+ border-radius:17px;padding:17px;margin:14px 0;
+}
+h3{font-size:16px;margin:0 0 13px;color:#b8f5e5}
+label{display:block;color:#b8c3d2;font-size:14px;margin:13px 0 7px}
+input,select{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #344158;background:#101725;
+ color:white;font-size:14px;
+}
+button{
+ width:100%;border:0;border-radius:12px;
+ padding:16px;background:#00c99a;color:#061a15;
+ font-size:17px;font-weight:bold;margin-top:16px;
+}
 button:disabled{opacity:.45}
-#status{white-space:pre-wrap;line-height:1.7;color:#9eead5}
-progress{width:100%;height:18px}
-canvas{width:100%;background:#000;border-radius:10px}
+.note{font-size:12px;line-height:1.7;color:#9ba8bb}
+#status{white-space:pre-wrap;line-height:1.7;color:#a7f1dc;font-size:14px}
+progress{width:100%;height:13px;margin-top:12px;accent-color:#00c99a}
+canvas{width:100%;border-radius:12px;background:#000;display:block}
+#download{
+ display:none;margin-top:15px;text-align:center;
+ padding:14px;background:#203b36;border-radius:10px;
+ color:#74f4d3;font-weight:bold;text-decoration:none;
+}
 video{display:none}
-small{color:#aab5c7}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h2>HAN VIDEO EDITOR</h2>
+<div class="app">
+<header>
+<h1>HAN VIDEO EDITOR</h1>
+<p>Dance Highlight • YouTube 16:9 • Video Studio</p>
+</header>
+
 <div class="panel">
-<label>ဗီဒီယိုများ (၁၀ ပုဒ်အထိ)</label>
+<h3>၁။ ဗီဒီယိုရွေးချယ်ပါ</h3>
+<label>ဗီဒီယို ၁၀ ပုဒ်အထိ ထည့်နိုင်သည်</label>
 <input id="videos" type="file" accept="video/*" multiple>
+
 <label>Channel Logo (မထည့်လည်းရ)</label>
 <input id="logo" type="file" accept="image/*">
-<label>Resolution</label>
+
+<label>ဗီဒီယိုအရည်အသွေး</label>
 <select id="quality">
-<option value="720">720p (ဖုန်းအတွက် အကြံပြု)</option>
-<option value="1080">1080p</option>
+<option value="720">720p - ဖုန်းအတွက် အကြံပြု</option>
+<option value="1080">1080p - အရည်အသွေးမြင့်</option>
 </select>
-<label>Logo အရွယ်အစား</label>
-<select id="logosize">
-<option value="70">သေး</option>
-<option value="100" selected>ပုံမှန်</option>
-<option value="130">ကြီး</option>
-</select>
-<button id="start">စတင်တည်းဖြတ်မယ်</button>
+
+<button id="start">ဗီဒီယို စတင်ပြုလုပ်မယ်</button>
+<p class="note">
+အစပိုင်းမှာ ဗီဒီယိုတစ်ပုဒ်စီမှ ၁.၅ စက္ကန့် Highlight ကို ရွေးပြီး
+နောက်မှ မူရင်းဗီဒီယိုအပြည့်အစုံများကို ဆက်ပေါင်းပေးမည်။
+</p>
 </div>
 
 <div class="panel">
-<div id="status">ဗီဒီယိုရွေးပြီး စတင်တည်းဖြတ်မယ်ကို နှိပ်ပါ။</div>
+<h3>၂။ လုပ်ဆောင်မှုအခြေအနေ</h3>
+<div id="status">ဗီဒီယိုရွေးပြီး စတင်ပါ။</div>
 <progress id="progress" value="0" max="100"></progress>
 </div>
 
 <div class="panel">
+<h3>၃။ ဗီဒီယို Preview</h3>
 <canvas id="canvas" width="1280" height="720"></canvas>
-<a id="download" style="display:none;color:#65e6c0;font-size:18px" download="HAN-Video.webm">ထုတ်ပြီးသောဗီဒီယိုကို Download လုပ်ရန်</a>
+<a id="download" download="HAN-VIDEO.webm">Download Video</a>
 </div>
 </div>
 
-<video id="video" playsinline></video>
+<video id="video" playsinline preload="auto"></video>
 
 <script>
 const $=id=>document.getElementById(id);
-const video=$("video"),canvas=$("canvas"),ctx=canvas.getContext("2d");
-let audioContext,source,gain,compressor,logoImage=null;
-let files=[],bestParts=[],recording=false,raf=0;
+const video=$("video");
+const canvas=$("canvas");
+const ctx=canvas.getContext("2d");
+let audioContext=null;
+let sourceNode=null;
+let gainNode=null;
+let compressor=null;
+let logoImage=null;
+let isRecording=false;
+let animationFrame=0;
+let currentRecorder=null;
+let activeObjectUrls=[];
 
-function status(t){$("status").textContent=t}
-function progress(n){$("progress").value=Math.max(0,Math.min(100,n))}
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-function seekTo(v,t){
- return new Promise((resolve,reject)=>{
-  if(Math.abs(v.currentTime-t)<.025 && v.readyState>=2){resolve();return}
-  const done=()=>{cleanup();resolve()};
-  const fail=()=>{cleanup();reject(new Error("ဗီဒီယိုဖွင့်မရပါ"))};
-  const cleanup=()=>{
-   v.removeEventListener("seeked",done);
-   v.removeEventListener("error",fail);
-  };
-  v.addEventListener("seeked",done,{once:true});
-  v.addEventListener("error",fail,{once:true});
-  v.currentTime=Math.max(0,Math.min(t,v.duration-.04));
- });
+function setStatus(message){
+ $("status").textContent=message;
 }
+function setProgress(value){
+ $("progress").value=Math.max(0,Math.min(100,value));
+}
+function makeURL(file){
+ const url=URL.createObjectURL(file);
+ activeObjectUrls.push(url);
+ return url;
+}
+function releaseURLs(){
+ activeObjectUrls.forEach(url=>URL.revokeObjectURL(url));
+ activeObjectUrls=[];
+}
+
 function loadVideo(file){
  return new Promise((resolve,reject)=>{
   video.pause();
-  video.src=URL.createObjectURL(file);
   video.onloadedmetadata=()=>resolve();
   video.onerror=()=>reject(new Error("ဗီဒီယိုဖွင့်မရပါ: "+file.name));
+  video.src=makeURL(file);
   video.load();
  });
 }
-function drawFrame(){
- const w=canvas.width,h=canvas.height;
- if(video.readyState>=2){
-  ctx.save();
-  ctx.filter="blur(25px)";
-  const scale=Math.max(w/video.videoWidth,h/video.videoHeight);
-  const bw=video.videoWidth*scale,bh=video.videoHeight*scale;
-  ctx.drawImage(video,(w-bw)/2,(h-bh)/2,bw,bh);
-  ctx.restore();
-  ctx.fillStyle="rgba(0,0,0,.25)";
-  ctx.fillRect(0,0,w,h);
-  const scale2=Math.min(w/video.videoWidth,h/video.videoHeight);
-  const vw=video.videoWidth*scale2,vh=video.videoHeight*scale2;
-  ctx.drawImage(video,(w-vw)/2,(h-vh)/2,vw,vh);
-  if(logoImage){
-   const size=Number($("logosize").value);
-   const ratio=logoImage.width/logoImage.height;
-   const lh=size, lw=lh*ratio;
-   ctx.drawImage(logoImage,8,(h-lh)/2,lw,lh);
-   ctx.drawImage(logoImage,w-lw-8,(h-lh)/2,lw,lh);
+
+function seekTo(time){
+ return new Promise((resolve,reject)=>{
+  const target=Math.max(0,Math.min(time,video.duration-.05));
+  if(Math.abs(video.currentTime-target)<.025 && video.readyState>=2){
+   resolve();return;
   }
+  const done=()=>{
+   cleanup();resolve();
+  };
+  const fail=()=>{
+   cleanup();reject(new Error("ဗီဒီယိုအပိုင်းသို့ ရွှေ့မရပါ"));
+  };
+  const cleanup=()=>{
+   video.removeEventListener("seeked",done);
+   video.removeEventListener("error",fail);
+  };
+  video.addEventListener("seeked",done);
+  video.addEventListener("error",fail);
+  video.currentTime=target;
+ });
+}
+
+function drawVideo(){
+ const w=canvas.width;
+ const h=canvas.height;
+ if(video.readyState<2)return;
+
+ const vw=video.videoWidth;
+ const vh=video.videoHeight;
+ if(!vw||!vh)return;
+
+ // နောက်ခံကို အနည်းငယ်ဝါးပြီး မှောင်စေခြင်း
+ const bgScale=Math.max(w/vw,h/vh);
+ const bw=vw*bgScale;
+ const bh=vh*bgScale;
+
+ ctx.save();
+ ctx.filter="blur(20px)";
+ ctx.drawImage(video,(w-bw)/2,(h-bh)/2,bw,bh);
+ ctx.restore();
+
+ ctx.fillStyle="rgba(0,0,0,0.38)";
+ ctx.fillRect(0,0,w,h);
+
+ // မူရင်းဗီဒီယိုကို အလယ်တွင် ပိုထင်ရှားစွာထားခြင်း
+ const scale=Math.min(w/vw,h/vh);
+ const dw=vw*scale;
+ const dh=vh*scale;
+ ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+
+ // ညာဘက်အပေါ် Logo တစ်ခုပဲထားခြင်း
+ if(logoImage){
+  const maxWidth=w*.105;
+  const maxHeight=h*.105;
+  const ratio=logoImage.width/logoImage.height;
+  let lw=maxWidth;
+  let lh=lw/ratio;
+  if(lh>maxHeight){
+   lh=maxHeight;
+   lw=lh*ratio;
+  }
+  ctx.save();
+  ctx.globalAlpha=.82;
+  ctx.drawImage(logoImage,w-lw-24,22,lw,lh);
+  ctx.restore();
  }
 }
-function frameScore(a,b){
- let sum=0;
- for(let i=0;i<a.length;i+=4)sum+=Math.abs(a[i]-b[i]);
- return sum/(a.length/4);
+
+function motionScore(a,b){
+ let total=0;
+ for(let i=0;i<a.length;i+=4){
+  total+=Math.abs(a[i]-b[i]);
+  total+=Math.abs(a[i+1]-b[i+1]);
+  total+=Math.abs(a[i+2]-b[i+2]);
+ }
+ return total/(a.length/4);
 }
-async function findBestPart(v,duration,index,total){
- const scan=document.createElement("canvas");
- scan.width=64;scan.height=36;
- const sc=scan.getContext("2d",{willReadFrequently:true});
- let samples=[];
- const step=.5;
+
+// ဗီဒီယိုတစ်ပုဒ်လုံးကို စစ်ပြီး လှုပ်ရှားမှုအများဆုံးအပိုင်း ရွေးခြင်း
+async function findBestPart(duration,index,total){
+ const sampleCanvas=document.createElement("canvas");
+ sampleCanvas.width=64;
+ sampleCanvas.height=36;
+ const sampleCtx=sampleCanvas.getContext("2d",{willReadFrequently:true});
+
+ const samples=[];
+ const step=.35;
  const count=Math.max(2,Math.ceil(duration/step));
+
  for(let i=0;i<count;i++){
+  if(!isRecording)throw new Error("လုပ်ဆောင်မှု ရပ်သွားသည်");
   const t=Math.min(i*step,Math.max(0,duration-.06));
-  await seekTo(v,t);
-  sc.drawImage(v,0,0,64,36);
-  samples.push({t,data:sc.getImageData(0,0,64,36).data});
-  status("Highlight ရှာနေသည်... "+index+"/"+total+"\nစစ်ဆေးပြီး: "+Math.round((i+1)/count*100)+"%");
-  progress((index-1)/total*100+(i+1)/count/total*100);
+  await seekTo(t);
+  sampleCtx.drawImage(video,0,0,64,36);
+  samples.push({
+   time:t,
+   data:sampleCtx.getImageData(0,0,64,36).data
+  });
+
+  setStatus(
+   "ဗီဒီယို "+index+"/"+total+" ကို စစ်ဆေးနေသည်\n"+
+   "အပိုင်းစစ်ဆေးမှု "+Math.round((i+1)/count*100)+"%"
+  );
+  setProgress((index-1)/total*100+
+   ((i+1)/count)*(100/total));
  }
- const windowSize=1.5;
- let bestStart=0,bestScore=-1;
- const maxStart=Math.max(0,duration-windowSize);
- for(let start=0;start<=maxStart+.001;start+=.25){
-  let score=0,comparisons=0;
+
+ const length=Math.min(1.5,duration);
+ const margin=duration>length+1?0.5:0;
+ const first=margin;
+ const last=Math.max(first,duration-length-margin);
+ let bestStart=first;
+ let bestScore=-1;
+
+ for(let start=first;start<=last+.001;start+=.15){
+  let score=0;
+  let comparisons=0;
+
   for(let i=1;i<samples.length;i++){
-   const mid=(samples[i].t+samples[i-1].t)/2;
-   if(mid>=start && mid<=start+windowSize){
-    score+=frameScore(samples[i].data,samples[i-1].data);
+   const midpoint=(samples[i].time+samples[i-1].time)/2;
+   if(midpoint>=start && midpoint<=start+length){
+    score+=motionScore(samples[i].data,samples[i-1].data);
     comparisons++;
    }
   }
-  if(comparisons && score/comparisons>bestScore){
-   bestScore=score/comparisons;
-   bestStart=start;
+
+  if(comparisons){
+   const average=score/comparisons;
+   if(average>bestScore){
+    bestScore=average;
+    bestStart=start;
+   }
   }
  }
- return {start:bestStart,end:Math.min(duration,bestStart+windowSize)};
+
+ return {start:bestStart,end:Math.min(duration,bestStart+length)};
 }
-function playSegment(start,end){
+
+function drawFade(alpha){
+ ctx.fillStyle="rgba(0,0,0,"+alpha+")";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+async function playSegment(start,end,fade=true){
+ await seekTo(start);
+ drawVideo();
+
+ let finished=false;
+ let startClock=0;
+ const fadeTime=.22;
+
  return new Promise(async(resolve,reject)=>{
+  function finish(){
+   if(finished)return;
+   finished=true;
+   video.pause();
+   resolve();
+  }
+
+  function render(){
+   if(!isRecording){finish();return}
+   drawVideo();
+
+   const elapsed=video.currentTime-start;
+   const remaining=end-video.currentTime;
+
+   if(fade){
+    if(elapsed<fadeTime){
+     drawFade(1-elapsed/fadeTime);
+    }else if(remaining<fadeTime){
+     drawFade(1-remaining/fadeTime);
+    }
+   }
+
+   if(video.currentTime>=end-.025 || video.ended){
+    finish();return;
+   }
+   animationFrame=requestAnimationFrame(render);
+  }
+
   try{
-   await seekTo(video,start);
-   let ended=false;
-   const finish=()=>{
-    if(ended)return;
-    ended=true;
-    video.pause();
-    resolve();
-   };
-   const tick=()=>{
-    if(!recording){finish();return}
-    drawFrame();
-    if(video.currentTime>=end-.035){finish();return}
-    raf=requestAnimationFrame(tick);
-   };
-   video.addEventListener("error",()=>reject(new Error("ဗီဒီယိုဖွင့်ရာတွင် အမှားရှိသည်")),{once:true});
    await video.play();
-   tick();
-  }catch(e){reject(e)}
+   startClock=performance.now();
+   render();
+  }catch(e){
+   reject(e);
+  }
  });
 }
+
 async function setupAudio(){
  if(!audioContext){
   audioContext=new AudioContext();
-  source=audioContext.createMediaElementSource(video);
-  gain=audioContext.createGain();
+  sourceNode=audioContext.createMediaElementSource(video);
+  gainNode=audioContext.createGain();
   compressor=audioContext.createDynamicsCompressor();
-  gain.gain.value=1;
-  source.connect(gain);
-  gain.connect(compressor);
+
+  gainNode.gain.value=1;
+  compressor.threshold.value=-18;
+  compressor.knee.value=20;
+  compressor.ratio.value=3;
+  compressor.attack.value=.01;
+  compressor.release.value=.2;
+
+  sourceNode.connect(gainNode);
+  gainNode.connect(compressor);
   compressor.connect(audioContext.destination);
  }
  await audioContext.resume();
 }
+
+function chooseMime(){
+ const options=[
+  "video/webm;codecs=vp9,opus",
+  "video/webm;codecs=vp8,opus",
+  "video/webm"
+ ];
+ return options.find(type=>MediaRecorder.isTypeSupported(type))||"";
+}
+
 async function startEditing(){
- if(recording)return;
- files=Array.from($("videos").files);
- if(!files.length){status("ဗီဒီယိုအရင်ရွေးပါ။");return}
- if(files.length>10){status("ဗီဒီယို ၁၀ ပုဒ်ထက် မပိုရပါ။");return}
+ if(isRecording)return;
+
+ const files=Array.from($("videos").files);
+ if(!files.length){
+  setStatus("ဗီဒီယိုအရင်ရွေးပါ။");return;
+ }
+ if(files.length>10){
+  setStatus("ဗီဒီယို ၁၀ ပုဒ်ထက် မပိုရပါ။");return;
+ }
+
  $("start").disabled=true;
  $("download").style.display="none";
- recording=true;
+ releaseURLs();
+ isRecording=true;
+
  try{
   const height=Number($("quality").value);
   canvas.width=Math.round(height*16/9);
   canvas.height=height;
+
   if($("logo").files[0]){
    logoImage=await new Promise((resolve,reject)=>{
     const img=new Image();
     img.onload=()=>resolve(img);
-    img.onerror=reject;
-    img.src=URL.createObjectURL($("logo").files[0]);
+    img.onerror=()=>reject(new Error("Logo ပုံဖွင့်မရပါ"));
+    img.src=makeURL($("logo").files[0]);
    });
+  }else{
+   logoImage=null;
   }
+
   await setupAudio();
 
-  bestParts=[];
+  // အားလုံးရဲ့ Highlight ကို ကြိုတင်ရှာမယ်
+  const parts=[];
   for(let i=0;i<files.length;i++){
    await loadVideo(files[i]);
-   const d=video.duration;
-   if(!Number.isFinite(d)||d<=0)throw new Error("ဗီဒီယိုကြာချိန် မမှန်ပါ။");
-   const part=await findBestPart(video,d,i+1,files.length);
-   bestParts.push(part);
+   const duration=video.duration;
+   if(!Number.isFinite(duration)||duration<=0){
+    throw new Error("ဗီဒီယိုကြာချိန် မမှန်ပါ");
+   }
+   const part=await findBestPart(duration,i+1,files.length);
+   parts.push(part);
   }
 
-  const stream=canvas.captureStream(30);
-  const audioStream=audioContext.createMediaStreamDestination();
-  compressor.connect(audioStream);
-  audioStream.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  // အသံနှင့် ရုပ်ပုံ Stream ပြင်ဆင်ခြင်း
+  const canvasStream=canvas.captureStream(30);
+  const audioDestination=audioContext.createMediaStreamDestination();
+  compressor.connect(audioDestination);
 
-  const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
-   ?"video/webm;codecs=vp9,opus"
-   :"video/webm";
-  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
+  audioDestination.stream.getAudioTracks().forEach(track=>{
+   canvasStream.addTrack(track);
+  });
+
+  const mime=chooseMime();
+  const recorder=new MediaRecorder(canvasStream,{
+   mimeType:mime||"video/webm",
+   videoBitsPerSecond:height===1080?8000000:5000000
+  });
+  currentRecorder=recorder;
+
   const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const stopped=new Promise(resolve=>recorder.onstop=resolve);
+  recorder.ondataavailable=e=>{
+   if(e.data&&e.data.size)chunks.push(e.data);
+  };
+
+  const stopped=new Promise((resolve,reject)=>{
+   recorder.onstop=resolve;
+   recorder.onerror=()=>reject(new Error("ဗီဒီယိုထုတ်ရာတွင် အမှားရှိသည်"));
+  });
+
   recorder.start(1000);
 
-  const totalDuration=bestParts.reduce((s,p)=>s+(p.end-p.start),0)+
-    files.reduce((s,f)=>s+0,0);
-  let done=0;
+  // အစပိုင်း Highlight များ
   for(let i=0;i<files.length;i++){
+   if(!isRecording)throw new Error("ရပ်တန့်လိုက်သည်");
    await loadVideo(files[i]);
-   const p=bestParts[i];
-   status("Intro Highlight ထုတ်နေသည်... "+(i+1)+"/"+files.length);
-   await playSegment(p.start,p.end);
-   done++;
-   progress(done/(files.length*2)*100);
+   setStatus("အစပိုင်း Highlight ပြုလုပ်နေသည်: "+(i+1)+"/"+files.length);
+   await playSegment(parts[i].start,parts[i].end,true);
+   setProgress(50+(i+1)/files.length*10);
   }
+
+  // မူရင်းဗီဒီယိုအပြည့်အစုံများ
   for(let i=0;i<files.length;i++){
+   if(!isRecording)throw new Error("ရပ်တန့်လိုက်သည်");
    await loadVideo(files[i]);
-   status("မူရင်းဗီဒီယို ပေါင်းနေသည်... "+(i+1)+"/"+files.length);
-   await playSegment(0,video.duration);
-   done++;
-   progress(done/(files.length*2)*100);
+   setStatus("မူရင်းဗီဒီယို ပေါင်းနေသည်: "+(i+1)+"/"+files.length);
+   await playSegment(0,video.duration,true);
+   setProgress(60+(i+1)/files.length*40);
   }
-  recording=false;
-  cancelAnimationFrame(raf);
+
+  isRecording=false;
+  cancelAnimationFrame(animationFrame);
+  video.pause();
+
   recorder.stop();
   await stopped;
+
   const blob=new Blob(chunks,{type:"video/webm"});
-  const url=URL.createObjectURL(blob);
+  if(!blob.size)throw new Error("ဗီဒီယိုဖိုင် မထွက်လာပါ");
+
+  const outputURL=URL.createObjectURL(blob);
+  activeObjectUrls.push(outputURL);
+
   const link=$("download");
-  link.href=url;
+  link.href=outputURL;
   link.style.display="block";
-  link.textContent="ဗီဒီယို Download လုပ်ရန် ("+(blob.size/1024/1024).toFixed(1)+" MB)";
-  status("ပြီးပါပြီ။ WebM ဗီဒီယို ထုတ်ပြီးပါပြီ။");
-  progress(100);
- }catch(e){
-  recording=false;
-  cancelAnimationFrame(raf);
-  status("အမှား: "+(e.message||e));
+  link.textContent="Download Video ("+(blob.size/1024/1024).toFixed(1)+" MB)";
+
+  setProgress(100);
+  setStatus("ပြီးပါပြီ။ ဗီဒီယိုဖိုင် ထွက်လာပါပြီ။");
+  canvasStream.getTracks().forEach(t=>t.stop());
+  audioDestination.stream.getTracks().forEach(t=>t.stop());
+
+ }catch(error){
+  isRecording=false;
+  cancelAnimationFrame(animationFrame);
+  video.pause();
+  if(currentRecorder&&currentRecorder.state!=="inactive"){
+   try{currentRecorder.stop()}catch(e){}
+  }
+  setStatus("အမှား: "+(error.message||error));
  }finally{
   $("start").disabled=false;
  }
 }
+
 $("start").addEventListener("click",startEditing);
 </script>
 </body>
