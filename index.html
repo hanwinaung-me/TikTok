@@ -3,415 +3,416 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HAN VIDEO EDITOR</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:#fff;
- font-family:Arial,sans-serif;padding:18px;
-}
+body{margin:0;padding:16px;background:#080b12;color:#fff;font-family:Arial,sans-serif}
 .app{max-width:720px;margin:auto}
-h1{font-size:25px;text-align:center;color:#54d6ff}
+h1{text-align:center;color:#54d6ff;font-size:25px}
 .sub{text-align:center;color:#9ca9bb;font-size:13px}
-.panel{
- background:#121a28;border:1px solid #26364d;
- border-radius:14px;padding:16px;margin:14px 0;
-}
-label{display:block;margin:12px 0 7px;color:#cbd5e1}
-input,select,button{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #34445c;background:#0b1220;
- color:white;font-size:15px;
-}
-button{
- background:#087dce;border:0;font-weight:bold;
- margin-top:14px;cursor:pointer;
-}
-button:disabled{opacity:.45}
-#start{background:#00a878;font-size:17px}
-#status{color:#54d6ff;margin-top:12px;text-align:center}
-.progress{
- width:100%;height:13px;background:#263449;
- border-radius:20px;overflow:hidden;margin-top:12px;
-}
-#bar{height:100%;width:0%;background:#00d49a}
-#percent{text-align:center;margin-top:7px;color:#00d49a}
+.panel{background:#121a28;border:1px solid #26364d;border-radius:16px;padding:16px;margin:16px 0}
+label{display:block;margin:14px 0 8px;color:#cbd5e1}
+input,select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #34445c;background:#0b1220;color:white;font-size:15px}
+input[type=range]{padding:0}
+button{background:#00a878;border:0;font-weight:bold;margin-top:16px;font-size:17px}
+button:disabled{opacity:.5}
+#status{text-align:center;color:#54d6ff;margin-top:14px;line-height:1.6}
+.progress{height:13px;background:#263449;border-radius:20px;overflow:hidden;margin-top:12px}
+#bar{height:100%;width:0;background:#00d49a}
+#percent{text-align:center;color:#00d49a;margin-top:8px}
+#fileList{font-size:13px;color:#cbd5e1;line-height:1.9;margin-top:10px}
 video{width:100%;background:#000;border-radius:10px;margin-top:12px}
+a{display:block;text-align:center;color:#54d6ff;margin:15px}
 .small{font-size:12px;color:#9ca9bb;line-height:1.7}
-#fileList{font-size:13px;line-height:1.9;color:#cbd5e1}
-a{color:#54d6ff;display:block;text-align:center;margin-top:15px}
+canvas{width:100%;background:#000;border-radius:9px;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="app">
-
 <h1>HAN VIDEO EDITOR</h1>
-<div class="sub">YouTube 16:9 Video Editing Studio</div>
+<div class="sub">YouTube 16:9 Landscape Studio</div>
 
 <div class="panel">
- <label>၁။ ဗီဒီယိုများထည့်ပါ (အများဆုံး ၁၀ ခု)</label>
- <input id="videos" type="file" accept="video/*" multiple>
- <div id="fileList" class="small">ဗီဒီယို မရွေးရသေးပါ</div>
+<label>၁။ ဗီဒီယိုများထည့်ပါ (၁၀ ခုအထိ)</label>
+<input id="videos" type="file" accept="video/*" multiple>
+<div id="fileList">ဗီဒီယို မရွေးရသေးပါ</div>
 
- <label>၂။ Channel Logo ထည့်ပါ (မထည့်လည်းရသည်)</label>
- <input id="logo" type="file" accept="image/*">
+<label>၂။ Channel Logo (မထည့်လည်းရသည်)</label>
+<input id="logo" type="file" accept="image/*">
 
- <label>၃။ Logo အရွယ်အစား</label>
- <input id="logoSize" type="range" min="4" max="20" value="10">
+<label>၃။ Logo အရွယ်အစား</label>
+<input id="logoSize" type="range" min="4" max="20" value="10">
 
- <label>၄။ Logo အလင်းအမှောင်</label>
- <input id="logoOpacity" type="range" min="20" max="100" value="85">
+<label>၄။ Logo အလင်းအမှောင်</label>
+<input id="logoOpacity" type="range" min="20" max="100" value="85">
 
- <label>၅။ Video Quality</label>
- <select id="quality">
-  <option value="1280">720p HD</option>
-  <option value="1920">1080p Full HD</option>
- </select>
+<label>၅။ Video Quality</label>
+<select id="quality">
+<option value="1280">720p HD</option>
+<option value="1920">1080p Full HD</option>
+</select>
 
- <p class="small">
- ဗီဒီယိုများကို ရွေးထားသည့်အစဉ်အတိုင်း ဆက်ပေးမည်။
- မူရင်းဗီဒီယိုအချိန်နှင့် အသံကို ထိန်းထားမည်။
- </p>
+<p class="small">
+ဗီဒီယိုများကို ရွေးထားသည့်အစဉ်အတိုင်း ဆက်ပေးမည်။
+မူရင်းအသံကို ထိန်းထားမည်။ ကြာချိန်ကိုလည်း မပြောင်းပါ။
+</p>
 
- <button id="start">EDIT VIDEO စတင်မည်</button>
-
- <div id="status">အသင့်ဖြစ်ပါပြီ</div>
- <div class="progress"><div id="bar"></div></div>
- <div id="percent">0%</div>
+<button id="start">EDIT VIDEO စတင်မည်</button>
+<div id="status">အသင့်ဖြစ်ပါပြီ</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="percent">0%</div>
 </div>
 
 <div class="panel">
- <b>VIDEO PREVIEW / EXPORT</b>
- <canvas id="canvas" style="width:100%;margin-top:12px;background:#000;border-radius:8px"></canvas>
- <video id="result" controls playsinline style="display:none"></video>
- <a id="download" style="display:none">ဗီဒီယို Download လုပ်ရန်</a>
+<b>VIDEO PREVIEW / EXPORT</b>
+<canvas id="canvas"></canvas>
+<video id="result" controls playsinline style="display:none"></video>
+<a id="download" style="display:none">DOWNLOAD VIDEO</a>
 </div>
 
-<div class="small">
- HAN VIDEO EDITOR<br>
- Output: YouTube 16:9 Landscape<br>
- Export format: WebM (Android Chrome)
-</div>
-
+<div class="small">HAN VIDEO EDITOR · WebM Export</div>
 </div>
 
 <script>
-const videosInput = document.getElementById("videos");
-const logoInput = document.getElementById("logo");
-const startBtn = document.getElementById("start");
-const statusBox = document.getElementById("status");
-const bar = document.getElementById("bar");
-const percent = document.getElementById("percent");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-const resultVideo = document.getElementById("result");
-const downloadLink = document.getElementById("download");
-const fileList = document.getElementById("fileList");
+const $=id=>document.getElementById(id);
+const videoInput=$("videos");
+const logoInput=$("logo");
+const startBtn=$("start");
+const statusBox=$("status");
+const bar=$("bar");
+const percent=$("percent");
+const canvas=$("canvas");
+const ctx=canvas.getContext("2d");
+const result=$("result");
+const download=$("download");
 
-let selectedVideos = [];
-let logoImage = null;
-let audioContext = null;
-let mediaSource = null;
-let audioDestination = null;
-let compressor = null;
-let recorder = null;
-let chunks = [];
-let stopDrawing = false;
+let files=[];
+let logo=null;
+let logoURL=null;
+let outputURL=null;
+let running=false;
 
-videosInput.addEventListener("change", () => {
- selectedVideos = Array.from(videosInput.files || []).slice(0,10);
+videoInput.addEventListener("change",()=>{
+ files=Array.from(videoInput.files||[]).slice(0,10);
+ $("fileList").innerHTML=files.length
+ ?files.map((f,i)=>(i+1)+". "+escapeHTML(f.name)).join("<br>")
+ :"ဗီဒီယို မရွေးရသေးပါ";
 
- if(videosInput.files.length > 10){
-  statusBox.textContent = "ဗီဒီယို ၁၀ ခုအထိသာ ထည့်နိုင်ပါသည်။";
+ if(videoInput.files.length>10){
+  statusBox.textContent="ဗီဒီယို ၁၀ ခုအထိသာ ထည့်နိုင်ပါသည်။";
  }
-
- fileList.innerHTML = selectedVideos.length
-  ? selectedVideos.map((f,i)=>
-     `${i+1}. ${escapeHTML(f.name)}`
-    ).join("<br>")
-  : "ဗီဒီယို မရွေးရသေးပါ";
-
 });
 
-function escapeHTML(text){
- return String(text).replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 
-logoInput.addEventListener("change", async () => {
- const file = logoInput.files[0];
- if(!file){logoImage=null;return}
- logoImage = new Image();
- logoImage.src = URL.createObjectURL(file);
- await logoImage.decode();
- statusBox.textContent = "Logo ထည့်ပြီးပါပြီ";
+logoInput.addEventListener("change",async()=>{
+ if(logoURL)URL.revokeObjectURL(logoURL);
+ const f=logoInput.files[0];
+ if(!f){logo=null;return}
+ logoURL=URL.createObjectURL(f);
+ const img=new Image();
+ img.src=logoURL;
+ await img.decode();
+ logo=img;
+ statusBox.textContent="Logo ထည့်ပြီးပါပြီ";
 });
 
-function setProgress(value){
- const v = Math.max(0,Math.min(100,value));
- bar.style.width = v + "%";
- percent.textContent = Math.floor(v) + "%";
+function progress(p){
+ p=Math.max(0,Math.min(100,p));
+ bar.style.width=p+"%";
+ percent.textContent=Math.floor(p)+"%";
 }
 
-function waitForVideo(video){
+function setStatus(s){statusBox.textContent=s}
+
+function getDuration(file){
  return new Promise((resolve,reject)=>{
-  if(video.readyState >= 2 && Number.isFinite(video.duration)){
-   resolve();
-   return;
-  }
-  const done=()=>{cleanup();resolve()};
-  const fail=()=>{cleanup();reject(new Error("ဗီဒီယိုဖွင့်မရပါ"))};
-  const cleanup=()=>{
-   video.removeEventListener("loadeddata",done);
-   video.removeEventListener("error",fail);
+  const v=document.createElement("video");
+  const url=URL.createObjectURL(file);
+  v.preload="metadata";
+  v.onloadedmetadata=()=>{
+   const d=v.duration;
+   URL.revokeObjectURL(url);
+   if(Number.isFinite(d)&&d>0)resolve(d);
+   else reject(new Error("ဗီဒီယိုကြာချိန် မဖတ်နိုင်ပါ"));
   };
-  video.addEventListener("loadeddata",done,{once:true});
-  video.addEventListener("error",fail,{once:true});
+  v.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("ဗီဒီယိုဖိုင် ဖတ်မရပါ: "+file.name));
+  };
+  v.src=url;
  });
 }
 
-function drawCover(video){
- const W=canvas.width,H=canvas.height;
- const vw=video.videoWidth || 9;
- const vh=video.videoHeight || 16;
+function waitCanPlay(v){
+ return new Promise((resolve,reject)=>{
+  if(v.readyState>=3){resolve();return}
+  let done=false;
+  const timer=setTimeout(()=>{
+   finish(new Error("ဗီဒီယိုဖွင့်ရန် အချိန်ကုန်သွားပါသည်"));
+  },20000);
+  function finish(err){
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   v.removeEventListener("canplay",ready);
+   v.removeEventListener("error",failed);
+   err?reject(err):resolve();
+  }
+  function ready(){finish()}
+  function failed(){finish(new Error("ဗီဒီယိုဖွင့်မရပါ"))}
+  v.addEventListener("canplay",ready,{once:true});
+  v.addEventListener("error",failed,{once:true});
+  v.load();
+ });
+}
 
- ctx.save();
+function drawFrame(v){
+ const W=canvas.width,H=canvas.height;
  ctx.fillStyle="#000";
  ctx.fillRect(0,0,W,H);
 
- // Blurred background
- const scale=Math.max(W/vw,H/vh);
- const bw=vw*scale,bh=vh*scale;
- ctx.filter="blur(35px)";
- ctx.drawImage(video,(W-bw)/2,(H-bh)/2,bw,bh);
- ctx.filter="none";
+ if(v.readyState>=2&&v.videoWidth>0){
+  const vw=v.videoWidth,vh=v.videoHeight;
 
- // Dark overlay
- ctx.fillStyle="rgba(0,0,0,.20)";
- ctx.fillRect(0,0,W,H);
+  // blurred background
+  const scale=Math.max(W/vw,H/vh);
+  const bw=vw*scale,bh=vh*scale;
+  ctx.save();
+  ctx.filter="blur(35px)";
+  ctx.drawImage(v,(W-bw)/2,(H-bh)/2,bw,bh);
+  ctx.filter="none";
+  ctx.fillStyle="rgba(0,0,0,.18)";
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
 
- // Original video centered
- const fit=Math.min(W/vw,H/vh);
- const fw=vw*fit,fh=vh*fit;
- ctx.drawImage(video,(W-fw)/2,(H-fh)/2,fw,fh);
+  // original video centered
+  const fit=Math.min(W/vw,H/vh);
+  const fw=vw*fit,fh=vh*fit;
+  ctx.drawImage(v,(W-fw)/2,(H-fh)/2,fw,fh);
+ }
 
- // Channel logo on left and right
- if(logoImage && logoImage.complete && logoImage.naturalWidth){
-  const size=Number(document.getElementById("logoSize").value)/100;
-  const opacity=Number(document.getElementById("logoOpacity").value)/100;
-  const maxH=H*size;
-  const ratio=logoImage.naturalWidth/logoImage.naturalHeight;
-  const lh=maxH,lw=lh*ratio;
+ // logo on both edges
+ if(logo&&logo.complete&&logo.naturalWidth){
+  const size=Number($("logoSize").value)/100;
+  const opacity=Number($("logoOpacity").value)/100;
+  const h=H*size;
+  const w=h*logo.naturalWidth/logo.naturalHeight;
   const margin=18;
-  const y=(H-lh)/2;
-
+  ctx.save();
   ctx.globalAlpha=opacity;
-  ctx.drawImage(logoImage,margin,y,lw,lh);
-  ctx.drawImage(logoImage,W-margin-lw,y,lw,lh);
-  ctx.globalAlpha=1;
+  ctx.drawImage(logo,margin,(H-h)/2,w,h);
+  ctx.drawImage(logo,W-margin-w,(H-h)/2,w,h);
+  ctx.restore();
  }
- ctx.restore();
 }
 
-function drawLoop(video){
- return new Promise(resolve=>{
-  stopDrawing=false;
-  function frame(){
-   if(stopDrawing || video.ended){
-    resolve();
-    return;
-   }
-   if(video.readyState>=2) drawCover(video);
-   requestAnimationFrame(frame);
+function waitForEnd(v,duration,onUpdate){
+ return new Promise((resolve,reject)=>{
+  let done=false;
+  let timer;
+
+  function finish(err){
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   v.removeEventListener("ended",ended);
+   v.removeEventListener("error",failed);
+   v.removeEventListener("timeupdate",update);
+   err?reject(err):resolve();
   }
-  frame();
+
+  function ended(){finish()}
+  function failed(){finish(new Error("ဗီဒီယိုဖွင့်ရာတွင် အမှားဖြစ်နေပါသည်"))}
+  function update(){
+   onUpdate(v.currentTime);
+  }
+
+  v.addEventListener("ended",ended);
+  v.addEventListener("error",failed);
+  v.addEventListener("timeupdate",update);
+
+  timer=setTimeout(()=>{
+   finish(new Error("ဗီဒီယိုတစ်ခု ရပ်နေပါသည်။ ထပ်စမ်းကြည့်ပါ။"));
+  },Math.max(45000,(duration+30)*1000));
+
+  v.play().catch(e=>finish(new Error("ဗီဒီယိုဖွင့်မရပါ: "+e.message)));
  });
 }
 
-async function setupAudio(video){
- audioContext = new (window.AudioContext || window.webkitAudioContext)();
- await audioContext.resume();
+startBtn.addEventListener("click",async()=>{
+ if(running)return;
 
- mediaSource=audioContext.createMediaElementSource(video);
- compressor=audioContext.createDynamicsCompressor();
- compressor.threshold.value=-18;
- compressor.knee.value=20;
- compressor.ratio.value=3;
- compressor.attack.value=0.01;
- compressor.release.value=0.25;
-
- audioDestination=audioContext.createMediaStreamDestination();
-
- mediaSource.connect(compressor);
- compressor.connect(audioDestination);
-}
-
-async function playClip(video,file){
- return new Promise(async (resolve,reject)=>{
-  try{
-   video.pause();
-   video.src=URL.createObjectURL(file);
-   video.load();
-   await waitForVideo(video);
-
-   const ended=()=>{
-    video.removeEventListener("ended",ended);
-    video.removeEventListener("error",failed);
-    stopDrawing=true;
-    resolve();
-   };
-
-   const failed=()=>{
-    video.removeEventListener("ended",ended);
-    video.removeEventListener("error",failed);
-    stopDrawing=true;
-    reject(new Error("ဗီဒီယိုတစ်ခု ဖွင့်မရပါ"));
-   };
-
-   video.addEventListener("ended",ended,{once:true});
-   video.addEventListener("error",failed,{once:true});
-
-   drawCover(video);
-   const drawing=drawLoop(video);
-   await video.play();
-   await drawing;
-  }catch(e){reject(e)}
- });
-}
-
-startBtn.addEventListener("click", async ()=>{
- if(!selectedVideos.length){
-  statusBox.textContent="ဗီဒီယို အရင်ရွေးပါ။";
+ if(!files.length){
+  setStatus("ဗီဒီယို အရင်ရွေးပါ။");
   return;
  }
 
- if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
-  statusBox.textContent="ဒီ Browser မှာ Video Export မရပါ။ Chrome ကိုသုံးပါ။";
+ if(!window.MediaRecorder||!canvas.captureStream){
+  setStatus("Chrome Browser ကို အသုံးပြုပါ။");
   return;
  }
 
+ running=true;
  startBtn.disabled=true;
- downloadLink.style.display="none";
- resultVideo.style.display="none";
- setProgress(0);
+ progress(0);
+ download.style.display="none";
+ result.style.display="none";
 
- let hiddenVideo=document.createElement("video");
- hiddenVideo.playsInline=true;
- hiddenVideo.preload="auto";
- hiddenVideo.muted=false;
+ let v=document.createElement("video");
+ v.playsInline=true;
+ v.preload="auto";
+ v.muted=false;
+
+ let audioContext=null;
+ let recorder=null;
+ let stream=null;
+ let animation=0;
+ let urls=[];
+ let chunks=[];
 
  try{
-  statusBox.textContent="ဗီဒီယိုများကို ပြင်ဆင်နေသည်...";
+  setStatus("ဗီဒီယိုကြာချိန်များကို စစ်ဆေးနေသည်...");
 
-  const width=Number(document.getElementById("quality").value);
-  canvas.width=width;
-  canvas.height=width*9/16;
-
-  await setupAudio(hiddenVideo);
-
-  let totalDuration=0;
-  let durations=[];
-
-  for(const file of selectedVideos){
-   hiddenVideo.src=URL.createObjectURL(file);
-   hiddenVideo.load();
-   await waitForVideo(hiddenVideo);
-   const duration=hiddenVideo.duration;
-   if(!Number.isFinite(duration) || duration<=0){
-    throw new Error("ဗီဒီယိုကြာချိန် မဖတ်နိုင်ပါ။");
-   }
-   durations.push(duration);
-   totalDuration+=duration;
+  const durations=[];
+  for(let i=0;i<files.length;i++){
+   durations.push(await getDuration(files[i]));
   }
 
-  hiddenVideo.pause();
-  hiddenVideo.removeAttribute("src");
-  hiddenVideo.load();
+  const total=durations.reduce((a,b)=>a+b,0);
+  if(!total)throw new Error("ဗီဒီယိုကြာချိန် မမှန်ပါ");
+
+  const width=Number($("quality").value);
+  canvas.width=width;
+  canvas.height=width*9/16;
+  drawFrame(v);
+
+  // audio pipeline
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();
+
+  const source=audioContext.createMediaElementSource(v);
+  const compressor=audioContext.createDynamicsCompressor();
+  const gain=audioContext.createGain();
+  const destination=audioContext.createMediaStreamDestination();
+
+  compressor.threshold.value=-18;
+  compressor.knee.value=20;
+  compressor.ratio.value=3;
+  compressor.attack.value=.01;
+  compressor.release.value=.25;
+  gain.gain.value=1;
+
+  source.connect(compressor);
+  compressor.connect(gain);
+  gain.connect(destination);
 
   const canvasStream=canvas.captureStream(30);
-  const audioTracks=audioDestination.stream.getAudioTracks();
-  const finalStream=new MediaStream([
+  stream=new MediaStream([
    ...canvasStream.getVideoTracks(),
-   ...audioTracks
+   ...destination.stream.getAudioTracks()
   ]);
 
-  let mimeType="";
-  const types=[
+  const choices=[
    "video/webm;codecs=vp9,opus",
    "video/webm;codecs=vp8,opus",
    "video/webm"
   ];
+  const mime=choices.find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error("ဒီဖုန်းမှာ WebM Export မရပါ");
 
-  for(const type of types){
-   if(MediaRecorder.isTypeSupported(type)){
-    mimeType=type;
-    break;
-   }
-  }
-
-  if(!mimeType) throw new Error("WebM Export ကို Browser က မထောက်ပံ့ပါ။");
-
-  chunks=[];
-  recorder=new MediaRecorder(finalStream,{
-   mimeType,
+  recorder=new MediaRecorder(stream,{
+   mimeType:mime,
    videoBitsPerSecond:width===1920?5000000:2500000
   });
 
   recorder.ondataavailable=e=>{
-   if(e.data && e.data.size>0) chunks.push(e.data);
+   if(e.data&&e.data.size)chunks.push(e.data);
   };
 
-  const recordingFinished=new Promise(resolve=>{
+  const stopped=new Promise(resolve=>{
    recorder.onstop=resolve;
   });
 
   recorder.start(1000);
 
-  let completed=0;
-  statusBox.textContent="Video Editing စတင်နေပါပြီ...";
-
-  for(let i=0;i<selectedVideos.length;i++){
-   statusBox.textContent=`ဗီဒီယို ${i+1}/${selectedVideos.length} ကို Edit လုပ်နေသည်...`;
-
-   await playClip(hiddenVideo,selectedVideos[i]);
-
-   completed+=durations[i];
-   setProgress(completed/totalDuration*100);
+  // draw continuously during recording
+  function render(){
+   if(!running)return;
+   drawFrame(v);
+   animation=requestAnimationFrame(render);
   }
+  render();
+
+  let offset=0;
+
+  for(let i=0;i<files.length;i++){
+   setStatus("ဗီဒီယို "+(i+1)+"/"+files.length+" ကို Edit လုပ်နေသည်...");
+
+   const url=URL.createObjectURL(files[i]);
+   urls.push(url);
+   v.pause();
+   v.src=url;
+
+   await waitCanPlay(v);
+   v.currentTime=0;
+   drawFrame(v);
+
+   await waitForEnd(v,durations[i],current=>{
+    const overall=offset+Math.min(current,durations[i]);
+    progress(overall/total*100);
+   });
+
+   offset+=durations[i];
+   progress(offset/total*100);
+  }
+
+  cancelAnimationFrame(animation);
+  drawFrame(v);
 
   recorder.stop();
-  await recordingFinished;
+  await stopped;
 
-  finalStream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(chunks,{type:mime});
+  if(!blob.size)throw new Error("Output ဖိုင် မထွက်လာပါ");
 
-  const blob=new Blob(chunks,{type:"video/webm"});
-  const url=URL.createObjectURL(blob);
+  outputURL=URL.createObjectURL(blob);
+  result.src=outputURL;
+  result.style.display="block";
 
-  resultVideo.src=url;
-  resultVideo.style.display="block";
+  download.href=outputURL;
+  download.download="HAN-VIDEO-EDITOR.webm";
+  download.textContent="DOWNLOAD VIDEO";
+  download.style.display="block";
 
-  downloadLink.href=url;
-  downloadLink.download="HAN-VIDEO-EDITOR.webm";
-  downloadLink.textContent="DOWNLOAD VIDEO";
-  downloadLink.style.display="block";
+  progress(100);
+  setStatus("ပြီးပါပြီ။ Download လုပ်နိုင်ပါပြီ။");
 
-  setProgress(100);
-  statusBox.textContent="ပြီးပါပြီ။ ဗီဒီယို Download လုပ်နိုင်ပါပြီ။";
+ }catch(e){
+  console.error(e);
+  cancelAnimationFrame(animation);
 
- }catch(error){
-  console.error(error);
-  statusBox.textContent="အမှား: "+(error.message || "Export မအောင်မြင်ပါ");
-  if(recorder && recorder.state==="recording"){
+  if(recorder&&recorder.state==="recording"){
    recorder.stop();
   }
+  setStatus("အမှား: "+(e.message||"Export မအောင်မြင်ပါ"));
  }finally{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  urls.forEach(u=>URL.revokeObjectURL(u));
+  v.pause();
+  v.removeAttribute("src");
+  v.load();
+
   if(audioContext){
    try{await audioContext.close()}catch(e){}
-   audioContext=null;
   }
+
+  running=false;
   startBtn.disabled=false;
  }
 });
