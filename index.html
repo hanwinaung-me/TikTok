@@ -287,9 +287,11 @@ async function audioSetup(){
 function drawOutput(c,g){
   const w=c.width,h=c.height;
   if(player.readyState>=2&&player.videoWidth){
-    g.clearRect(0,0,w,h);drawCover(g,player,w,h,true);
-    g.fillStyle="rgba(0,0,0,.25)";g.fillRect(0,0,w,h);
-    drawFit(g,player,w,h);drawLogo(g,w,h);
+    // Low-load rendering: no per-frame blur filter.
+    g.fillStyle="#080b12";
+    g.fillRect(0,0,w,h);
+    drawFit(g,player,w,h);
+    drawLogo(g,w,h);
   }
 }
 function playOneClip(url,index,total,c,g){
@@ -305,9 +307,13 @@ function playOneClip(url,index,total,c,g){
     };
     const onEnd=()=>finish();
     const onError=()=>finish(new Error("ဗီဒီယို "+(index+1)+" ဖွင့်ရာတွင် အမှားဖြစ်သည်။"));
-    const render=()=>{
+    let lastDraw=0;
+    const render=(stamp)=>{
       if(done)return;
-      drawOutput(c,g);
+      if(!lastDraw || stamp-lastDraw>=40){
+        drawOutput(c,g);
+        lastDraw=stamp;
+      }
       const elapsed=Math.max(0,player.currentTime);
       const clipPct=Math.min(1,elapsed/duration);
       const overall=((index+clipPct)/total)*100;
@@ -341,13 +347,13 @@ $("makeVideo").addEventListener("click",async()=>{
     c.width=width;c.height=width===1920?1080:720;
     const g=c.getContext("2d");
     await audioSetup();
-    stream=c.captureStream(30);
+    stream=c.captureStream(24);
     audioDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
     const types=["video/webm;codecs=vp8,opus","video/webm"];
     const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
     if(!mime)throw new Error("WebM Export မရနိုင်ပါ။");
     const chunks=[];
-    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:width===1920?4500000:2200000});
+    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:width===1920?2500000:1400000});
     recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     const stopped=new Promise(resolve=>recorder.addEventListener("stop",resolve,{once:true}));
     recorder.start(1000);
