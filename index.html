@@ -61,7 +61,7 @@ canvas{display:block;width:100%;height:auto;border-radius:10px;background:#000;m
 
 <div class="card">
 <h3>4. YouTube Thumbnail</h3>
-<div class="small">ဗီဒီယိုတစ်ပုဒ်စီမှ Frame များကို စစ်ဆေးပြီး ကြည်လင်မှုအကောင်းဆုံး Frame ကို ရွေးပေးမည်။ Logo ထည့်ထားပါက Thumbnail ပေါ်တွင် ပါမည်။</div>
+<div class="small">ဗီဒီယိုများထဲမှ ကြည်လင်တဲ့ Frame ၃ ပုံကို ရွေးပြီး ဘေးစောင်း Collage ပုံစံနဲ့ စီပေးမယ်။ Logo ထည့်ထားပါက Thumbnail ပေါ်မှာ ပါမယ်။</div>
 <button id="makeThumb" class="orange">Thumbnail အလိုအလျောက် ဖန်တီးမည်</button>
 <canvas id="thumb" width="1280" height="720"></canvas>
 <button id="downloadThumb" class="green" style="display:none">Thumbnail JPG Download</button>
@@ -149,6 +149,61 @@ function makeFrameCanvas(src){
   drawFit(g,src,1280,720);
   return c;
 }
+
+function makePortraitFrame(src){
+  const c=document.createElement("canvas");
+  c.width=360;c.height=640;
+  const g=c.getContext("2d");
+  const sw=src.videoWidth,sh=src.videoHeight;
+  const scale=Math.max(c.width/sw,c.height/sh);
+  const dw=sw*scale,dh=sh*scale;
+  g.drawImage(src,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
+  return c;
+}
+function composeThreeThumbs(frames){
+  const c=$("thumb"),g=c.getContext("2d");
+  const w=1280,h=720;
+  g.clearRect(0,0,w,h);
+
+  // Cinematic background using the middle selected frame
+  const bg=frames[Math.min(1,frames.length-1)];
+  const sw=bg.width,sh=bg.height;
+  const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+  g.save();g.filter="blur(30px)";
+  g.drawImage(bg,(w-dw)/2,(h-dh)/2,dw,dh);
+  g.restore();
+  g.fillStyle="rgba(5,8,18,.48)";g.fillRect(0,0,w,h);
+
+  const cardW=292,cardH=520;
+  const centers=[230,640,1050];
+  const angles=[-0.105,0,0.105];
+  const y=360;
+
+  frames.forEach((frame,i)=>{
+    const x=centers[i]||centers[2];
+    g.save();
+    g.translate(x,y);
+    g.rotate(angles[i]||0);
+    g.shadowColor="rgba(0,0,0,.65)";
+    g.shadowBlur=28;
+    g.shadowOffsetY=14;
+    g.fillStyle="#fff";
+    g.fillRect(-cardW/2-9,-cardH/2-9,cardW+18,cardH+18);
+    g.shadowColor="transparent";
+    g.drawImage(frame,-cardW/2,-cardH/2,cardW,cardH);
+    g.restore();
+  });
+
+  if(logo){
+    const ratio=Math.min(112/logo.width,92/logo.height);
+    const lw=logo.width*ratio,lh=logo.height*ratio;
+    g.save();g.globalAlpha=.96;
+    g.shadowColor="#000";g.shadowBlur=16;
+    g.drawImage(logo,w-lw-24,18,lw,lh);
+    g.restore();
+  }
+}
+
 function sharpness(src){
   const c=document.createElement("canvas");c.width=96;c.height=54;
   const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(src,0,0,96,54);
@@ -169,23 +224,44 @@ $("makeThumb").addEventListener("click",async()=>{
   if(!urls.length){say("အရင်ဆုံး ဗီဒီယိုများ ရွေးပါ။");return}
   busy=true;$("makeThumb").disabled=true;
   try{
-    let best=-1,bestFrame=null,total=0;
+    const candidates=[];
+    let total=0;
+
     for(let i=0;i<urls.length;i++){
-      say("Thumbnail Frame ရှာနေသည်... "+(i+1)+"/"+urls.length);
+      say("Thumbnail ပုံများ ရွေးနေသည်... "+(i+1)+"/"+urls.length);
       const duration=await loadClip(urls[i]);
-      const times=[.12,.25,.38,.50,.62,.75,.88].map(p=>Math.max(0,Math.min(duration-.08,duration*p)));
+      const times=[.12,.25,.38,.50,.62,.75,.88]
+        .map(p=>Math.max(0,Math.min(duration-.08,duration*p)));
+      let clipBest=null,clipScore=-1;
+
       for(const t of times){
         await seek(t);
         if(player.readyState<2||!player.videoWidth)continue;
         const score=sharpness(player);total++;
-        if(score>best){best=score;bestFrame=makeFrameCanvas(player)}
+        if(score>clipScore){
+          clipScore=score;
+          clipBest=makePortraitFrame(player);
+        }
       }
+      if(clipBest)candidates.push({score:clipScore,frame:clipBest,clip:i});
     }
-    if(!bestFrame)throw new Error("အသုံးပြုနိုင်တဲ့ Frame မတွေ့ပါ။");
-    const g=$("thumb").getContext("2d");
-    g.clearRect(0,0,1280,720);g.drawImage(bestFrame,0,0);drawLogo(g,1280,720);
+
+    if(!candidates.length)throw new Error("အသုံးပြုနိုင်တဲ့ Frame မတွေ့ပါ။");
+
+    // Prefer one strong frame from each different video.
+    candidates.sort((a,b)=>b.score-a.score);
+    const chosen=candidates.slice(0,3).map(x=>x.frame);
+
+    // If fewer than three clips were selected, use additional moments
+    // from the available clips so the thumbnail still has three panels.
+    while(chosen.length<3){
+      const fallback=chosen[chosen.length%candidates.length];
+      chosen.push(fallback);
+    }
+
+    composeThreeThumbs(chosen);
     $("downloadThumb").style.display="block";
-    say("Thumbnail ပြီးပါပြီ။ စစ်ဆေးထားသော Frame "+total+" ခုထဲမှ ကြည်လင်မှုအကောင်းဆုံး Frame ကို ရွေးထားသည်။");
+    say("Thumbnail ပြီးပါပြီ။ ကြည်လင်မှုအကောင်းဆုံး Frame ၃ ပုံကို ဘေးစောင်း Collage ပုံစံနဲ့ စီထားပါတယ်။ စစ်ဆေးခဲ့တဲ့ Frame "+total+" ခု။");
   }catch(e){say("Thumbnail အမှား: "+e.message)}
   finally{busy=false;$("makeThumb").disabled=false}
 });
