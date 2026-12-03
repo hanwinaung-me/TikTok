@@ -1,348 +1,418 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="my">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101018">
-<title>HAN Video Editor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAN VIDEO EDITOR</title>
 <style>
-:root{color-scheme:dark;--bg:#101018;--panel:#1b1b27;--line:#303044;--accent:#a78bfa;--muted:#aaa9bb}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#11111b,#171426);color:#f5f3ff;font-family:system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:20px 15px 48px}
-.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
-.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#6d5ce7);display:grid;place-items:center;font-size:22px;font-weight:900;color:#100d20}
-.brand h1{font-size:22px;margin:0}
-.brand p{margin:3px 0;color:var(--muted);font-size:13px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-h2{font-size:16px;margin:0 0 12px}
-.hint{color:var(--muted);font-size:13px;line-height:1.55}
-input,select,button{font:inherit}
-input[type=file]{width:100%;padding:12px;background:#11111a;border:1px dashed #55516c;border-radius:12px;color:#ddd}
-button{border:0;border-radius:12px;padding:13px 16px;background:var(--accent);color:#171326;font-weight:750;width:100%;margin-top:10px}
+body{
+ margin:0;background:#080b12;color:#fff;
+ font-family:Arial,sans-serif;padding:18px;
+}
+.app{max-width:720px;margin:auto}
+h1{font-size:25px;text-align:center;color:#54d6ff}
+.sub{text-align:center;color:#9ca9bb;font-size:13px}
+.panel{
+ background:#121a28;border:1px solid #26364d;
+ border-radius:14px;padding:16px;margin:14px 0;
+}
+label{display:block;margin:12px 0 7px;color:#cbd5e1}
+input,select,button{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #34445c;background:#0b1220;
+ color:white;font-size:15px;
+}
+button{
+ background:#087dce;border:0;font-weight:bold;
+ margin-top:14px;cursor:pointer;
+}
 button:disabled{opacity:.45}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{margin:12px 0}
-.field label{display:block;font-size:13px;margin-bottom:7px;color:#d8d4e8}
-input[type=number],select{width:100%;padding:11px;border-radius:10px;background:#11111a;border:1px solid var(--line);color:white}
-#files{padding-left:20px;color:#ddd;font-size:13px;line-height:1.8}
-.preview{width:100%;max-height:260px;object-fit:contain;background:#09090d;border-radius:12px}
-#status{white-space:pre-wrap;font-size:13px;color:#d9d2f7;line-height:1.55;margin-top:10px}
-progress{width:100%;height:12px;accent-color:#a78bfa}
-.small{font-size:12px;color:var(--muted)}
-a{color:#c4b5fd}
-.hidden{display:none}
-@media(max-width:430px){.row{grid-template-columns:1fr}}
+#start{background:#00a878;font-size:17px}
+#status{color:#54d6ff;margin-top:12px;text-align:center}
+.progress{
+ width:100%;height:13px;background:#263449;
+ border-radius:20px;overflow:hidden;margin-top:12px;
+}
+#bar{height:100%;width:0%;background:#00d49a}
+#percent{text-align:center;margin-top:7px;color:#00d49a}
+video{width:100%;background:#000;border-radius:10px;margin-top:12px}
+.small{font-size:12px;color:#9ca9bb;line-height:1.7}
+#fileList{font-size:13px;line-height:1.9;color:#cbd5e1}
+a{color:#54d6ff;display:block;text-align:center;margin-top:15px}
 </style>
 </head>
 <body>
-<main>
+<div class="app">
 
-<header class="brand">
-<div class="mark">H</div>
-<div>
-<h1>HAN Video Editor</h1>
-<p>Vertical clips → YouTube landscape video</p>
+<h1>HAN VIDEO EDITOR</h1>
+<div class="sub">YouTube 16:9 Video Editing Studio</div>
+
+<div class="panel">
+ <label>၁။ ဗီဒီယိုများထည့်ပါ (အများဆုံး ၁၀ ခု)</label>
+ <input id="videos" type="file" accept="video/*" multiple>
+ <div id="fileList" class="small">ဗီဒီယို မရွေးရသေးပါ</div>
+
+ <label>၂။ Channel Logo ထည့်ပါ (မထည့်လည်းရသည်)</label>
+ <input id="logo" type="file" accept="image/*">
+
+ <label>၃။ Logo အရွယ်အစား</label>
+ <input id="logoSize" type="range" min="4" max="20" value="10">
+
+ <label>၄။ Logo အလင်းအမှောင်</label>
+ <input id="logoOpacity" type="range" min="20" max="100" value="85">
+
+ <label>၅။ Video Quality</label>
+ <select id="quality">
+  <option value="1280">720p HD</option>
+  <option value="1920">1080p Full HD</option>
+ </select>
+
+ <p class="small">
+ ဗီဒီယိုများကို ရွေးထားသည့်အစဉ်အတိုင်း ဆက်ပေးမည်။
+ မူရင်းဗီဒီယိုအချိန်နှင့် အသံကို ထိန်းထားမည်။
+ </p>
+
+ <button id="start">EDIT VIDEO စတင်မည်</button>
+
+ <div id="status">အသင့်ဖြစ်ပါပြီ</div>
+ <div class="progress"><div id="bar"></div></div>
+ <div id="percent">0%</div>
 </div>
-</header>
 
-<section>
-<h2>၁။ Video များထည့်ရန်</h2>
-<p class="hint">MP4 / MOV စသည့် Video ၁၀ ပုဒ်အထိ ရွေးပါ။ ကိုယ်ပိုင် သို့မဟုတ် အသုံးပြုခွင့်ရှိသော Video များကိုသာ ထည့်ပါ။</p>
-<input id="videos" type="file" accept="video/*" multiple>
-<ul id="files"></ul>
-</section>
-
-<section>
-<h2>၂။ ကိုယ်ပိုင် Logo ထည့်ရန်</h2>
-<p class="hint">မောင့် Channel Logo ကို ရွေးပါ။ Video ရဲ့ ဘယ်/ညာ အစွန်မှာ ထည့်ပေးမယ်။</p>
-<input id="logo" type="file" accept="image/png,image/jpeg,image/webp">
-<div class="row">
-<div class="field">
-<label>Logo အရွယ်အစား (%)</label>
-<input id="logoSize" type="number" min="3" max="18" value="8">
+<div class="panel">
+ <b>VIDEO PREVIEW / EXPORT</b>
+ <canvas id="canvas" style="width:100%;margin-top:12px;background:#000;border-radius:8px"></canvas>
+ <video id="result" controls playsinline style="display:none"></video>
+ <a id="download" style="display:none">ဗီဒီယို Download လုပ်ရန်</a>
 </div>
-<div class="field">
-<label>Logo ပွင့်လင်းမှု (%)</label>
-<input id="logoOpacity" type="number" min="20" max="100" value="90">
+
+<div class="small">
+ HAN VIDEO EDITOR<br>
+ Output: YouTube 16:9 Landscape<br>
+ Export format: WebM (Android Chrome)
 </div>
+
 </div>
-</section>
 
-<section>
-<h2>၃။ Video အရည်အသွေး</h2>
-<div class="field">
-<label>Export Quality</label>
-<select id="quality">
-<option value="720">720p (ဖုန်းအတွက် ပိုပေါ့)</option>
-<option value="1080" selected>1080p</option>
-</select>
-</div>
-<p class="hint">
-ပုံသေ Layout: YouTube 16:9၊ အလယ်တွင် မူရင်း 9:16 Video၊ ဘေးနှစ်ဖက်တွင် Blur Background။ ထည့်ထားသော Clip များ၏ မူရင်းကြာချိန်အတိုင်း ပေါင်းစပ်မည်။
-</p>
-<button id="start">Edit စတင်မယ်</button>
-<div id="status">Video များရွေးပြီး Edit စတင်ပါ။</div>
-<progress id="progress" value="0" max="100"></progress>
-</section>
+<script>
+const videosInput = document.getElementById("videos");
+const logoInput = document.getElementById("logo");
+const startBtn = document.getElementById("start");
+const statusBox = document.getElementById("status");
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const resultVideo = document.getElementById("result");
+const downloadLink = document.getElementById("download");
+const fileList = document.getElementById("fileList");
 
-<section>
-<h2>၄။ ထုတ်ယူထားသော Video</h2>
-<video id="result" class="preview hidden" controls playsinline></video>
-<a id="download" class="hidden" download="HAN-Video-Editor.mp4">MP4 Download</a>
-<p class="small">Export ပြုလုပ်နေစဉ် Chrome ကို မပိတ်ပါနှင့်။ Video ကြီးများကို ဖုန်းတွင် ပြုပြင်ရန် RAM မလုံလောက်နိုင်ပါ။</p>
-</section>
+let selectedVideos = [];
+let logoImage = null;
+let audioContext = null;
+let mediaSource = null;
+let audioDestination = null;
+let compressor = null;
+let recorder = null;
+let chunks = [];
+let stopDrawing = false;
 
-<p class="small">HAN Video Editor • Processing happens on your device.</p>
-</main>
+videosInput.addEventListener("change", () => {
+ selectedVideos = Array.from(videosInput.files || []).slice(0,10);
 
-<script type="module">
-import { FFmpeg } from
-'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
-
-import { fetchFile, toBlobURL } from
-'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js';
-
-const $ = id => document.getElementById(id);
-const videos = $('videos');
-const status = $('status');
-const progress = $('progress');
-
-let ffmpeg;
-let loaded = false;
-let outputURL = null;
-
-function say(message){
- status.textContent = message;
-}
-
-videos.addEventListener('change',()=>{
- const files = [...videos.files];
- $('files').innerHTML = '';
-
- files.forEach((file,index)=>{
-  const li = document.createElement('li');
-  li.textContent =
-   `${index+1}. ${file.name} (${(file.size/1048576).toFixed(1)} MB)`;
-  $('files').append(li);
- });
-
- if(files.length > 10){
-  say('Video ၁၀ ပုဒ်ထက် မပိုရပါ။');
+ if(videosInput.files.length > 10){
+  statusBox.textContent = "ဗီဒီယို ၁၀ ခုအထိသာ ထည့်နိုင်ပါသည်။";
  }
+
+ fileList.innerHTML = selectedVideos.length
+  ? selectedVideos.map((f,i)=>
+     `${i+1}. ${escapeHTML(f.name)}`
+    ).join("<br>")
+  : "ဗီဒီယို မရွေးရသေးပါ";
+
 });
 
-async function loadFFmpeg(){
- if(loaded) return;
-
- say('Video Engine ကို စတင်နေသည်။ ပထမဆုံးအကြိမ်တွင် ခဏစောင့်ပါ။');
-
- ffmpeg = new FFmpeg();
-
- ffmpeg.on('log',({message})=>{
-  if(/Error/i.test(message)){
-   say('FFmpeg: '+message.slice(0,300));
-  }
- });
-
- ffmpeg.on('progress',({progress:p})=>{
-  progress.value = Math.max(0,Math.min(100,Math.round(p*100)));
- });
-
- const coreBase =
-  'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-
- const workerURL =
-  'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/worker.js';
-
- const coreURL = await toBlobURL(
-  coreBase+'/ffmpeg-core.js',
-  'text/javascript'
- );
-
- const wasmURL = await toBlobURL(
-  coreBase+'/ffmpeg-core.wasm',
-  'application/wasm'
- );
-
- const classWorkerURL = await toBlobURL(
-  workerURL,
-  'text/javascript'
- );
-
- await ffmpeg.load({
-  coreURL,
-  wasmURL,
-  classWorkerURL
- });
-
- loaded = true;
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-$('start').addEventListener('click',async()=>{
- const files = [...videos.files];
- const logo = $('logo').files[0];
+logoInput.addEventListener("change", async () => {
+ const file = logoInput.files[0];
+ if(!file){logoImage=null;return}
+ logoImage = new Image();
+ logoImage.src = URL.createObjectURL(file);
+ await logoImage.decode();
+ statusBox.textContent = "Logo ထည့်ပြီးပါပြီ";
+});
 
- if(!files.length){
-  say('အရင်ဆုံး Video ရွေးပါ။');
+function setProgress(value){
+ const v = Math.max(0,Math.min(100,value));
+ bar.style.width = v + "%";
+ percent.textContent = Math.floor(v) + "%";
+}
+
+function waitForVideo(video){
+ return new Promise((resolve,reject)=>{
+  if(video.readyState >= 2 && Number.isFinite(video.duration)){
+   resolve();
+   return;
+  }
+  const done=()=>{cleanup();resolve()};
+  const fail=()=>{cleanup();reject(new Error("ဗီဒီယိုဖွင့်မရပါ"))};
+  const cleanup=()=>{
+   video.removeEventListener("loadeddata",done);
+   video.removeEventListener("error",fail);
+  };
+  video.addEventListener("loadeddata",done,{once:true});
+  video.addEventListener("error",fail,{once:true});
+ });
+}
+
+function drawCover(video){
+ const W=canvas.width,H=canvas.height;
+ const vw=video.videoWidth || 9;
+ const vh=video.videoHeight || 16;
+
+ ctx.save();
+ ctx.fillStyle="#000";
+ ctx.fillRect(0,0,W,H);
+
+ // Blurred background
+ const scale=Math.max(W/vw,H/vh);
+ const bw=vw*scale,bh=vh*scale;
+ ctx.filter="blur(35px)";
+ ctx.drawImage(video,(W-bw)/2,(H-bh)/2,bw,bh);
+ ctx.filter="none";
+
+ // Dark overlay
+ ctx.fillStyle="rgba(0,0,0,.20)";
+ ctx.fillRect(0,0,W,H);
+
+ // Original video centered
+ const fit=Math.min(W/vw,H/vh);
+ const fw=vw*fit,fh=vh*fit;
+ ctx.drawImage(video,(W-fw)/2,(H-fh)/2,fw,fh);
+
+ // Channel logo on left and right
+ if(logoImage && logoImage.complete && logoImage.naturalWidth){
+  const size=Number(document.getElementById("logoSize").value)/100;
+  const opacity=Number(document.getElementById("logoOpacity").value)/100;
+  const maxH=H*size;
+  const ratio=logoImage.naturalWidth/logoImage.naturalHeight;
+  const lh=maxH,lw=lh*ratio;
+  const margin=18;
+  const y=(H-lh)/2;
+
+  ctx.globalAlpha=opacity;
+  ctx.drawImage(logoImage,margin,y,lw,lh);
+  ctx.drawImage(logoImage,W-margin-lw,y,lw,lh);
+  ctx.globalAlpha=1;
+ }
+ ctx.restore();
+}
+
+function drawLoop(video){
+ return new Promise(resolve=>{
+  stopDrawing=false;
+  function frame(){
+   if(stopDrawing || video.ended){
+    resolve();
+    return;
+   }
+   if(video.readyState>=2) drawCover(video);
+   requestAnimationFrame(frame);
+  }
+  frame();
+ });
+}
+
+async function setupAudio(video){
+ audioContext = new (window.AudioContext || window.webkitAudioContext)();
+ await audioContext.resume();
+
+ mediaSource=audioContext.createMediaElementSource(video);
+ compressor=audioContext.createDynamicsCompressor();
+ compressor.threshold.value=-18;
+ compressor.knee.value=20;
+ compressor.ratio.value=3;
+ compressor.attack.value=0.01;
+ compressor.release.value=0.25;
+
+ audioDestination=audioContext.createMediaStreamDestination();
+
+ mediaSource.connect(compressor);
+ compressor.connect(audioDestination);
+}
+
+async function playClip(video,file){
+ return new Promise(async (resolve,reject)=>{
+  try{
+   video.pause();
+   video.src=URL.createObjectURL(file);
+   video.load();
+   await waitForVideo(video);
+
+   const ended=()=>{
+    video.removeEventListener("ended",ended);
+    video.removeEventListener("error",failed);
+    stopDrawing=true;
+    resolve();
+   };
+
+   const failed=()=>{
+    video.removeEventListener("ended",ended);
+    video.removeEventListener("error",failed);
+    stopDrawing=true;
+    reject(new Error("ဗီဒီယိုတစ်ခု ဖွင့်မရပါ"));
+   };
+
+   video.addEventListener("ended",ended,{once:true});
+   video.addEventListener("error",failed,{once:true});
+
+   drawCover(video);
+   const drawing=drawLoop(video);
+   await video.play();
+   await drawing;
+  }catch(e){reject(e)}
+ });
+}
+
+startBtn.addEventListener("click", async ()=>{
+ if(!selectedVideos.length){
+  statusBox.textContent="ဗီဒီယို အရင်ရွေးပါ။";
   return;
  }
 
- if(files.length > 10){
-  say('Video ၁၀ ပုဒ်ထက် မပိုရပါ။');
+ if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+  statusBox.textContent="ဒီ Browser မှာ Video Export မရပါ။ Chrome ကိုသုံးပါ။";
   return;
  }
 
- const quality = Number($('quality').value);
- const width = quality === 1080 ? 1920 : 1280;
- const height = quality === 1080 ? 1080 : 720;
+ startBtn.disabled=true;
+ downloadLink.style.display="none";
+ resultVideo.style.display="none";
+ setProgress(0);
 
- const portraitWidth = Math.round(height*9/16);
-
- const logoSize = Math.max(3,Math.min(18,
-  Number($('logoSize').value)||8
- ));
-
- const logoOpacity = Math.max(20,Math.min(100,
-  Number($('logoOpacity').value)||90
- ));
-
- $('start').disabled = true;
- $('download').classList.add('hidden');
- $('result').classList.add('hidden');
- progress.value = 0;
+ let hiddenVideo=document.createElement("video");
+ hiddenVideo.playsInline=true;
+ hiddenVideo.preload="auto";
+ hiddenVideo.muted=false;
 
  try{
-  await loadFFmpeg();
+  statusBox.textContent="ဗီဒီယိုများကို ပြင်ဆင်နေသည်...";
 
-  for(let i=0;i<files.length;i++){
-   say(`Video ${i+1}/${files.length} ကို ထည့်သွင်းနေသည်။`);
-   await ffmpeg.writeFile(
-    `clip${i}.mp4`,
-    await fetchFile(files[i])
-   );
+  const width=Number(document.getElementById("quality").value);
+  canvas.width=width;
+  canvas.height=width*9/16;
+
+  await setupAudio(hiddenVideo);
+
+  let totalDuration=0;
+  let durations=[];
+
+  for(const file of selectedVideos){
+   hiddenVideo.src=URL.createObjectURL(file);
+   hiddenVideo.load();
+   await waitForVideo(hiddenVideo);
+   const duration=hiddenVideo.duration;
+   if(!Number.isFinite(duration) || duration<=0){
+    throw new Error("ဗီဒီယိုကြာချိန် မဖတ်နိုင်ပါ။");
+   }
+   durations.push(duration);
+   totalDuration+=duration;
   }
 
-  let filter = '';
-  const inputs = [];
+  hiddenVideo.pause();
+  hiddenVideo.removeAttribute("src");
+  hiddenVideo.load();
 
-  for(let i=0;i<files.length;i++){
-   inputs.push('-i',`clip${i}.mp4`);
+  const canvasStream=canvas.captureStream(30);
+  const audioTracks=audioDestination.stream.getAudioTracks();
+  const finalStream=new MediaStream([
+   ...canvasStream.getVideoTracks(),
+   ...audioTracks
+  ]);
 
-   filter +=
-    `[${i}:v]setpts=PTS-STARTPTS,fps=30,split=2[bgsrc${i}][fgsrc${i}];`;
-
-   filter +=
-    `[bgsrc${i}]scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},boxblur=28:12[bg${i}];`;
-
-   filter +=
-    `[fgsrc${i}]scale=${portraitWidth}:${height}:force_original_aspect_ratio=decrease,pad=${portraitWidth}:${height}:(ow-iw)/2:(oh-ih)/2:black[fg${i}];`;
-
-   filter +=
-    `[bg${i}][fg${i}]overlay=(W-w)/2:0[v${i}];`;
-
-   filter +=
-    `[${i}:a]aresample=async=1:first_pts=0,loudnorm=I=-16:TP=-1.5:LRA=11[a${i}];`;
-  }
-
-  filter += files.map((_,i)=>`[v${i}]`).join('');
-  filter +=
-   `concat=n=${files.length}:v=1:a=0[vout];`;
-
-  filter += files.map((_,i)=>`[a${i}]`).join('');
-  filter +=
-   `concat=n=${files.length}:v=0:a=1[aout]`;
-
-  let mapVideo = '[vout]';
-
-  if(logo){
-   say('Logo ကို ထည့်သွင်းနေသည်။');
-
-   await ffmpeg.writeFile(
-    'logo.png',
-    await fetchFile(logo)
-   );
-
-   inputs.push('-i','logo.png');
-
-   const logoIndex = files.length;
-   const logoWidth = Math.round(width*logoSize/100);
-   const alpha = (logoOpacity/100).toFixed(2);
-
-   filter +=
-    `;[${logoIndex}:v]split=2[logoa][logob];`;
-
-   filter +=
-    `[logoa]scale=${logoWidth}:-1,format=rgba,colorchannelmixer=aa=${alpha}[logo1];`;
-
-   filter +=
-    `[logob]scale=${logoWidth}:-1,format=rgba,colorchannelmixer=aa=${alpha}[logo2];`;
-
-   filter +=
-    `[vout][logo1]overlay=x=20:y=20[tmp1];`;
-
-   filter +=
-    `[tmp1][logo2]overlay=x=W-w-20:y=20[vfinal]`;
-
-   mapVideo = '[vfinal]';
-  }
-
-  say('Video များကို ပေါင်းစပ်ပြီး Export လုပ်နေသည်။');
-
-  const output = [
-   '-y',
-   ...inputs,
-   '-filter_complex',
-   filter,
-   '-map',mapVideo,
-   '-map','[aout]',
-   '-c:v','libx264',
-   '-preset','ultrafast',
-   '-crf','24',
-   '-r','30',
-   '-pix_fmt','yuv420p',
-   '-c:a','aac',
-   '-b:a','160k',
-   '-movflags','+faststart',
-   'HAN-Video-Editor.mp4'
+  let mimeType="";
+  const types=[
+   "video/webm;codecs=vp9,opus",
+   "video/webm;codecs=vp8,opus",
+   "video/webm"
   ];
 
-  await ffmpeg.exec(output);
-
-  say('Export ဖိုင်ကို ပြင်ဆင်နေသည်။');
-
-  const data = await ffmpeg.readFile('HAN-Video-Editor.mp4');
-
-  if(outputURL){
-   URL.revokeObjectURL(outputURL);
+  for(const type of types){
+   if(MediaRecorder.isTypeSupported(type)){
+    mimeType=type;
+    break;
+   }
   }
 
-  outputURL = URL.createObjectURL(
-   new Blob([data],{type:'video/mp4'})
-  );
+  if(!mimeType) throw new Error("WebM Export ကို Browser က မထောက်ပံ့ပါ။");
 
-  $('result').src = outputURL;
-  $('result').classList.remove('hidden');
+  chunks=[];
+  recorder=new MediaRecorder(finalStream,{
+   mimeType,
+   videoBitsPerSecond:width===1920?5000000:2500000
+  });
 
-  $('download').href = outputURL;
-  $('download').classList.remove('hidden');
-  $('download').textContent = 'MP4 Download';
+  recorder.ondataavailable=e=>{
+   if(e.data && e.data.size>0) chunks.push(e.data);
+  };
 
-  progress.value = 100;
+  const recordingFinished=new Promise(resolve=>{
+   recorder.onstop=resolve;
+  });
 
-  say('Export ပြီးပါပြီ။ MP4 Download ကိုနှိပ်ပါ။');
+  recorder.start(1000);
+
+  let completed=0;
+  statusBox.textContent="Video Editing စတင်နေပါပြီ...";
+
+  for(let i=0;i<selectedVideos.length;i++){
+   statusBox.textContent=`ဗီဒီယို ${i+1}/${selectedVideos.length} ကို Edit လုပ်နေသည်...`;
+
+   await playClip(hiddenVideo,selectedVideos[i]);
+
+   completed+=durations[i];
+   setProgress(completed/totalDuration*100);
+  }
+
+  recorder.stop();
+  await recordingFinished;
+
+  finalStream.getTracks().forEach(t=>t.stop());
+
+  const blob=new Blob(chunks,{type:"video/webm"});
+  const url=URL.createObjectURL(blob);
+
+  resultVideo.src=url;
+  resultVideo.style.display="block";
+
+  downloadLink.href=url;
+  downloadLink.download="HAN-VIDEO-EDITOR.webm";
+  downloadLink.textContent="DOWNLOAD VIDEO";
+  downloadLink.style.display="block";
+
+  setProgress(100);
+  statusBox.textContent="ပြီးပါပြီ။ ဗီဒီယို Download လုပ်နိုင်ပါပြီ။";
 
  }catch(error){
   console.error(error);
-
-  say(
-   'Export မအောင်မြင်ပါ။\n'+
-   (error?.message||String(error))+
-   '\n\nဖုန်း RAM မလုံလောက်ခြင်း၊ Video အသံမပါခြင်း သို့မဟုတ် FFmpeg ဖိုင်မရခြင်းကြောင့် ဖြစ်နိုင်ပါသည်။'
-  );
-
+  statusBox.textContent="အမှား: "+(error.message || "Export မအောင်မြင်ပါ");
+  if(recorder && recorder.state==="recording"){
+   recorder.stop();
+  }
  }finally{
-  $('start').disabled = false;
+  if(audioContext){
+   try{await audioContext.close()}catch(e){}
+   audioContext=null;
+  }
+  startBtn.disabled=false;
  }
 });
 </script>
